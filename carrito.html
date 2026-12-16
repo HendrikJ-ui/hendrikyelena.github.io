@@ -1,0 +1,402 @@
+HTML
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Carrito | QF studio</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+
+        .btn-return {
+            background-color: #FFFFFF !important;
+            color: #111111 !important;
+            border: 1px solid #F4A6C1 !important;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-return:hover {
+            background-color: #F4A6C1 !important;
+            color: #111111 !important;
+        }
+
+        .cart-layout label {
+            display: block;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .cart-layout input,
+        .cart-layout select {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--border-light);
+            border-radius: 6px;
+            background-color: var(--bg-gray);
+            color: var(--text-dark);
+            font-family: 'Outfit', sans-serif;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .cart-layout input:focus,
+        .cart-layout select:focus {
+            border-color: var(--accent-pink);
+        }
+
+        .shipping-box {
+            padding: 15px;
+            background-color: var(--bg-gray);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+    </style>
+
+</head>
+
+<body class="cart-page">
+
+    <!-- BARRA SUPERIOR -->
+    <header class="navbar">
+
+        <div class="container nav-content">
+
+            <a href="index.html" class="logo">
+
+                QF <span>studio</span>
+
+            </a>
+
+            <div class="nav-actions">
+
+                <!-- SELECTOR DE IDIOMA -->
+                <select id="lang-select"
+                    class="lang-selector"
+                    onchange="changeCartLanguage(this.value)">
+
+                    <option value="es"
+                        style="background:#111;color:#fff;">
+                        ES
+                    </option>
+
+                    <option value="en"
+                        style="background:#111;color:#fff;">
+                        EN
+                    </option>
+
+                </select>
+
+                <a href="index.html"
+                    class="btn-outline"
+                    style="text-decoration:none;"
+                    data-es="Catálogo"
+                    data-en="Catalog">
+
+                    Catálogo
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="container"
+        style="padding:130px 20px 60px;min-height:80vh;">
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;flex-wrap:wrap;gap:15px;">
+
+            <h2 style="font-weight:400;font-size:28px;"
+                data-es="Tu Carrito"
+                data-en="Your Shopping Cart">
+
+                Tu Carrito
+
+            </h2>
+
+            <a href="index.html"
+                class="btn-return"
+                data-es="← Seguir Comprando"
+                data-en="← Continue Shopping">
+
+                ← Seguir Comprando
+
+            </a>
+
+        </div>
+
+        <div class="cart-layout"
+            style="display:grid;grid-template-columns:1.2fr 0.8fr;gap:40px;align-items:start;">
+
+            <!-- LISTA DE PRODUCTOS -->
+            <div style="background:var(--bg-gray);border:1px solid var(--border-light);padding:25px;border-radius:14px;">
+
+                <h3 style="font-weight:400;font-size:18px;margin-bottom:15px;border-bottom:1px solid var(--border-light);padding-bottom:10px;"
+                    data-es="Prendas en Carrito"
+                    data-en="Items in Your Cart">
+
+                    Prendas en Carrito
+
+                </h3>
+
+                <div id="cart-items-container"></div>
+
+                <div style="margin-top:20px;display:flex;justify-content:space-between;align-items:center;gap:10px;">
+
+                    <span style="font-size:15px;color:var(--text-muted);"
+                        data-es="Total:"
+                        data-en="Total:">
+
+                        Total:
+
+                    </span>
+
+                    <strong id="cart-total-amount"
+                        style="font-size:20px;font-weight:500;">
+
+                        0 Bs
+
+                    </strong>
+
+                </div>
+
+            </div>
+
+            <!-- PAGO Y ENVÍO -->
+            <div style="background:var(--bg-light);border:1px solid var(--border-light);padding:25px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,0.03);">
+
+                <h3 style="font-weight:400;font-size:18px;margin-bottom:15px;border-bottom:1px solid var(--border-light);padding-bottom:10px;"
+                    data-es="Pago y Envío"
+                    data-en="Payment and Shipping">
+
+                    Pago y Envío
+
+                </h3>
+
+                <!-- MÉTODO DE ENVÍO -->
+                <label for="shipping-method">
+
+                    <strong
+                        data-es="1. Método de Envío:"
+                        data-en="1. Shipping Method:">
+
+                        1. Método de Envío:
+
+                    </strong>
+
+                </label>
+
+                <select id="shipping-method"
+                    onchange="updateCartShippingUI()">
+
+                    <option value="yango"
+                        data-es="Envío Local (Yango)"
+                        data-en="Local Delivery (Yango)">
+
+                        Envío Local (Yango)
+
+                    </option>
+
+                    <option value="punto"
+                        data-es="Recojo en Local"
+                        data-en="Store Pickup">
+
+                        Recojo en Local
+
+                    </option>
+
+                    <option value="nacional"
+                        data-es="Envío Nacional / Provincia"
+                        data-en="Nationwide / Regional Shipping">
+
+                        Envío Nacional / Provincia
+
+                    </option>
+
+                </select>
+
+                <div id="shipping-details-box"
+                    class="shipping-box"
+                    style="margin-top:15px;">
+
+                </div>
+
+                <!-- PAGO POR QR -->
+                <div class="qr-payment-box"
+                    style="margin-top:20px;">
+
+                    <label>
+
+                        <strong
+                            data-es="2. Pago por Código QR:"
+                            data-en="2. QR Code Payment:">
+
+                            2. Pago por Código QR:
+
+                        </strong>
+
+                    </label>
+
+                    <p class="small-note"
+                        style="color:var(--text-muted);font-size:12px;margin-bottom:8px;"
+                        data-es="Escanea el QR para pagar el monto total en bolivianos:"
+                        data-en="Scan the QR code to pay the total amount in Bolivian bolivianos (BOB):">
+
+                        Escanea el QR para pagar el monto total en bolivianos:
+
+                    </p>
+
+                    <div class="qr-container"
+                        style="text-align:center;background:var(--bg-gray);padding:15px;border-radius:8px;border:1px solid var(--border-light);">
+
+                        <img src="img/qr.jpeg"
+                            alt="QR QF studio"
+                            style="width:150px;height:150px;object-fit:contain;">
+
+                        <span style="display:block;font-size:12px;margin-top:5px;color:var(--text-muted);">
+
+                            QF studio • Bolivia
+
+                        </span>
+
+                    </div>
+
+                    <!-- COMPROBANTE DE PAGO -->
+                    <label for="payment-proof"
+                        style="margin-top:15px;text-align:left;">
+
+                        <strong
+                            data-es="Nro. de Comprobante / Transacción:"
+                            data-en="Payment Receipt / Transaction Number:">
+
+                            Nro. de Comprobante / Transacción:
+
+                        </strong>
+
+                    </label>
+
+                    <input type="text"
+                        id="payment-proof"
+                        placeholder="Ej. Transacción #489210"
+                        required>
+
+                </div>
+
+                <!-- BOTÓN FINALIZAR PEDIDO -->
+                <button class="btn-primary full-width"
+                    style="margin-top:20px;background-color:var(--text-dark);color:var(--bg-light);"
+                    onclick="checkoutCartAndSendWhatsApp()"
+                    data-es="Enviar Pedido por WhatsApp"
+                    data-en="Send Order via WhatsApp">
+
+                    Enviar Pedido por WhatsApp
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="footer">
+
+        <div class="container">
+
+            <p data-es="QF studio • Tienda Virtual • Santa Cruz, Bolivia"
+                data-en="QF studio • Online Store • Santa Cruz, Bolivia">
+
+                QF studio • Tienda Virtual • Santa Cruz, Bolivia
+
+            </p>
+
+        </div>
+
+    </footer>
+
+    <!-- NOTIFICACIONES -->
+    <div id="qf-toast"
+        class="toast-notification"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true">
+    </div>
+
+    <!-- JAVASCRIPT PRINCIPAL -->
+    <script src="app.js"></script>
+
+    <script>
+
+        // CAMBIAR IDIOMA DEL CARRITO
+        function changeCartLanguage(lang) {
+
+            changeLanguage(lang);
+
+            // Traducir título de la página
+            document.title = currentLang === "en"
+                ? "Shopping Cart | QF studio"
+                : "Carrito | QF studio";
+
+            // Traducir campo del comprobante
+            const proofInput =
+                document.getElementById("payment-proof");
+
+            if (proofInput) {
+
+                proofInput.placeholder = currentLang === "en"
+                    ? "E.g. Transaction #489210"
+                    : "Ej. Transacción #489210";
+
+            }
+
+            // Actualizar productos
+            renderCartPage();
+
+            // Actualizar información del envío
+            updateCartShippingUI();
+
+        }
+
+        // RECUPERAR IDIOMA GUARDADO
+        document.addEventListener("DOMContentLoaded", () => {
+
+            const savedLanguage =
+                localStorage.getItem("qf_language") === "en"
+                    ? "en"
+                    : "es";
+
+            document.getElementById("lang-select").value =
+                savedLanguage;
+
+            changeCartLanguage(savedLanguage);
+
+        });
+
+    </script>
+
+</body>
+
+</html>
